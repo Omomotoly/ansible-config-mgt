@@ -1,3 +1,5 @@
+```groovy
+
 pipeline {
     agent any
 
@@ -44,25 +46,24 @@ pipeline {
                     ansiblePlaybook(
                         become: true,
                         credentialsId: 'private-key',
-                        disableHostKeyChecking: false,
+                        disableHostKeyChecking: true,
                         installation: 'ansible',
-                        inventory: "${WORKSPACE}/inventory/dev.ini",
-                        playbook: "${WORKSPACE}/playbooks/site.yml",
+                        inventory: "${WORKSPACE}/inventory/uat.ini",
+                        playbook: "${WORKSPACE}/site.yml",
                         extraVars: [
                             ansible_ssh_timeout: 5
                         ]
                     )
                 }
             }
-
         }
-      
     }
 
     post {
         success {
             echo 'Deployment completed successfully.'
         }
+
         failure {
             echo 'Deployment failed. Please review the Jenkins console output.'
         }
@@ -70,11 +71,10 @@ pipeline {
         always {
             echo 'Performing post-build workspace cleanup...'
             cleanWs(
-                cleanupWhenAborted: true,
-                cleanwhenFailure: true,
-                deleteDirs: true,
+                cleanWhenAborted: true,
+                cleanWhenFailure: true,
+                deleteDirs: true
             )
         }
     }
-       
 }

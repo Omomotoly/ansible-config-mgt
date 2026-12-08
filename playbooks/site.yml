@@ -9,7 +9,7 @@
 
 - import_playbook: ../static-assignments/common.yaml
 
-- import_playbook: ../static-assignments/uat-webservers.yml
+- import_playbook: ../static-assignments/dev-webservers.yml
 
 - import_playbook: ../static-assignments/db-servers.yml
 

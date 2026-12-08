@@ -1,4 +1,0 @@
-- hosts: tooling
-  become: yes
-  roles:
-    - { role: nginx }

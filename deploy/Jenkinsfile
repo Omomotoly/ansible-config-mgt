@@ -9,7 +9,7 @@ pipeline {
 
         stage('Initial Cleanup') {
             steps {
-                echo 'Cleaning previous workspace...'
+                echo 'Cleaning up previous workspace...'
                 cleanWs()
             }
         }

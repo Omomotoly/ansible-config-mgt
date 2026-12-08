@@ -46,8 +46,8 @@ pipeline {
                         credentialsId: 'private-key',
                         disableHostKeyChecking: true,
                         installation: 'ansible',
-                        inventory: "${WORKSPACE}/inventory/uat.ini",
-                        playbook: "${WORKSPACE}/site.yml",
+                        inventory: "${WORKSPACE}/inventory/dev.ini",
+                        playbook: "${WORKSPACE}/playbooks/site.yml",
                         extraVars: [
                             ansible_ssh_timeout: 5
                         ]

@@ -1,80 +1,22 @@
-```groovy
-
 pipeline {
     agent any
 
-    environment {
-        ANSIBLE_CONFIG = "${WORKSPACE}/deploy/ansible.cfg"
+
+  stages {
+    stage('Build') {
+      steps {
+        script {
+          sh 'echo "Building Stage in progrss"'
+        }
+      }
     }
-
-    stages {
-
-        stage('Initial Cleanup') {
-            steps {
-                echo 'Cleaning previous workspace...'
-                cleanWs()
-            }
+    stage('Test') {
+      steps {
+        script {
+          sh 'echo "Testing Stage"'
         }
-
-        stage('Checkout Source Code') {
-            steps {
-                checkout scm
-            }
-        }
-
-        stage('Prepare Ansible Configuration') {
-            steps {
-                echo "Configuring Ansible for workspace: ${WORKSPACE}"
-
-                sh '''
-                    sed -i "s|^roles_path.*|roles_path = ./roles:${WORKSPACE}/roles|" "$ANSIBLE_CONFIG"
-                '''
-            }
-        }
-
-        stage('Verify Ansible Installation') {
-            steps {
-                sh 'ansible --version'
-            }
-        }
-
-        stage('Deploy Configuration') {
-            steps {
-                echo 'Starting Ansible deployment...'
-
-                sshagent(['private-key']) {
-                    ansiblePlaybook(
-                        become: true,
-                        credentialsId: 'private-key',
-                        disableHostKeyChecking: true,
-                        installation: 'ansible',
-                        inventory: "${WORKSPACE}/inventory/uat.ini",
-                        playbook: "${WORKSPACE}/site.yml",
-                        extraVars: [
-                            ansible_ssh_timeout: 5
-                        ]
-                    )
-                }
-            }
-        }
+      }
     }
-
-    post {
-        success {
-            echo 'Deployment completed successfully.'
-        }
-
-        failure {
-            echo 'Deployment failed. Please review the Jenkins console output.'
-        }
-
-        always {
-            echo 'Performing post-build workspace cleanup...'
-            cleanWs(
-                cleanWhenAborted: true,
-                cleanWhenFailure: true,
-                deleteDirs: true
-            )
-        }
+    
     }
 }

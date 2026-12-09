@@ -1,5 +1,4 @@
-pipeline {
-    agent any
+pipeline     agent any
 
     parameters {
         choice(
@@ -7,7 +6,12 @@ pipeline {
             choices: ['dev', 'sit'],
             description: 'This is the inventory file for the environment to deploy configuration'
         )
-    }
+        string(
+            name: 'ansible_tags',
+            defaultValue: 'webserver',
+            description: 'Ansible tag to filter play/role/task execution'
+        )
+    
 
     environment {
         ANSIBLE_CONFIG = "${WORKSPACE}/deploy/ansible.cfg"
@@ -56,6 +60,7 @@ pipeline {
                         installation: 'ansible',
                         inventory: "${WORKSPACE}/inventory/${params.inventory}.ini",
                         playbook: "${WORKSPACE}/playbooks/site.yml",
+                        tags: "${params.ansible_tags}",
                         extraVars: [
                             ansible_ssh_timeout: 5
                         ]

@@ -1,4 +1,5 @@
-pipeline     agent any
+pipeline {
+    agent any
 
     parameters {
         choice(
@@ -11,6 +12,7 @@ pipeline     agent any
             defaultValue: 'webserver',
             description: 'Ansible tag to filter play/role/task execution'
         )
+    }
     
 
     environment {

@@ -1,0 +1,7 @@
+- name: Configure SIT web servers
+  hosts: tooling
+  become: true
+  tags:
+    - webserver
+  roles:
+    - webserver

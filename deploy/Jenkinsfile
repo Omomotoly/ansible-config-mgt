@@ -1,6 +1,20 @@
 pipeline {
     agent any
 
+    parameters {
+        choice(
+            name: 'inventory',
+            choices: ['dev', 'sit'],
+            description: 'This is the inventory file for the environment to deploy configuration'
+        )
+        string(
+            name: 'ansible_tags',
+            defaultValue: 'webserver',
+            description: 'Ansible tag to filter play/role/task execution'
+        )
+    }
+    
+
     environment {
         ANSIBLE_CONFIG = "${WORKSPACE}/deploy/ansible.cfg"
     }
@@ -9,7 +23,7 @@ pipeline {
 
         stage('Initial Cleanup') {
             steps {
-                echo 'Cleaning upprevious workspace...'
+                echo 'Cleaning up previous workspace...'
                 cleanWs()
             }
         }
@@ -46,8 +60,9 @@ pipeline {
                         credentialsId: 'private-key',
                         disableHostKeyChecking: true,
                         installation: 'ansible',
-                        inventory: "${WORKSPACE}/inventory/uat.ini",
-                        playbook: "${WORKSPACE}/site.yml",
+                        inventory: "${WORKSPACE}/inventory/${params.inventory}.ini",
+                        playbook: "${WORKSPACE}/playbooks/site.yml",
+                        tags: "${params.ansible_tags}",
                         extraVars: [
                             ansible_ssh_timeout: 5
                         ]

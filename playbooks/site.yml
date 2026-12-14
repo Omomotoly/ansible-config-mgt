@@ -7,6 +7,8 @@
       tags:
         - always
 
+- import_playbook: ../static-assignments/sit-webservers.yml
+
 - import_playbook: ../static-assignments/common.yaml
 
 - import_playbook: ../static-assignments/dev-webservers.yml

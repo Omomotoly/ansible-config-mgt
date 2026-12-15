@@ -1,20 +1,18 @@
----
 - name: Install bundled PostgreSQL
   hosts: artifactory_servers
   become: yes
-
+  tags: 
+    - artifactory
   roles:
     - role: jfrog.platform.postgres
-      when: postgres_enabled | bool
+      when: postgres_enabled | default(true) | bool
 
 - name: Install JFrog Artifactory
-  hosts: artifactory
+  hosts: artifactory_servers
   become: yes
-
-  serial:
-    - 1
-    - 100%
-
+  serial: 1
+  tags:
+    - artifactory
   roles:
     - role: jfrog.platform.artifactory
-      when: artifactory_enabled | bool
+      when: artifactory_enabled | default(true) | bool

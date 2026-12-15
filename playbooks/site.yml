@@ -7,6 +7,10 @@
       tags:
         - always
 
+- import_playbook: ../static-assignments/artifactory.yml
+  tags:
+    - artifactory
+
 - import_playbook: ../static-assignments/sit-webservers.yml
 
 - import_playbook: ../static-assignments/common.yaml

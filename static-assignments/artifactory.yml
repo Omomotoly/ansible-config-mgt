@@ -1,0 +1,9 @@
+---
+- name: Install JFrog Artifactory
+  hosts: artifactory
+  become: true
+  collections:
+    - jfrog.platform
+    - community.general
+  roles:
+    - role: artifactory

@@ -4,6 +4,7 @@
   with_first_found:
     - files:
         - "{{ (inventory_file | basename | splitext)[0] }}.yml"
+        - ci.yml
         - dev.yml
         - staging.yml
         - prod.yml
@@ -12,3 +13,5 @@
         - "{{ playbook_dir }}/../env-vars"
   tags:
     - always
+vars_files:
+  - ../env-vars/ci.yml
